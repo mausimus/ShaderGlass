@@ -1332,7 +1332,7 @@ void ShaderWindow::UpdateWindowState()
 
     if(HasCaptureAPI())
     {
-        if(m_captureManager.IsActive() && !m_captureOptions.captureWindow)
+        if(m_captureManager.IsActive() && !m_captureOptions.clone && !m_captureOptions.captureWindow)
         // desktop glass - exclude from capture
         {
             SetWindowDisplayAffinity(m_mainWindow, WDA_EXCLUDEFROMCAPTURE);
@@ -2469,7 +2469,9 @@ void ShaderWindow::ToggleBorderless(HWND hWnd)
         // Span the whole virtual desktop only when "Fullscreen on All Displays" is ticked AND the
         // "All Displays" capture (NULL monitor) is active, since only that capture provides content
         // for every monitor; otherwise cover just the monitor nearest the ShaderGlass window.
-        const bool allDisplays = GetFullscreenAllDisplaysState() && HasCaptureAPI() && !m_captureOptions.captureWindow &&
+        // Not in Clone mode: there the window is not excluded from capture, so spanning every display
+        // while capturing every display would capture its own output (a feedback loop that flickers).
+        const bool allDisplays = GetFullscreenAllDisplaysState() && HasCaptureAPI() && !m_captureOptions.captureWindow && !m_captureOptions.clone &&
             m_captureOptions.monitor == NULL && m_captureOptions.imageFile.empty() && m_captureOptions.deviceFormatNo == 0;
 
         LONG left, top, width, height;
