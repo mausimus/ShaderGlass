@@ -90,7 +90,7 @@ private:
     volatile bool                 m_forceStart {false};
     bool                          m_firstPaint {true};
 
-    bool         LoadProfile(const std::wstring& fileName, bool forceStart = false);
+    bool         LoadProfile(const std::wstring& fileName, bool forceStart = false, const std::wstring& overrideInput = std::wstring());
     void         LoadProfile();
     void         SaveProfile(const std::wstring& fileName);
     void         SaveProfile();
@@ -111,6 +111,8 @@ private:
     bool         Start();
     void         Stop();
     void         TryUpdateInput();
+    void         SetCaptureWindow(const std::wstring& name);
+    void         CheckAutoClose();
     void         Screenshot();
     void         LoadInputImage();
     void         StartImage(bool autoScale, int pixelSize);
@@ -147,6 +149,9 @@ private:
     void         ForgetStartingPosition();
     bool         GetStartingPositionState();
     void         SaveStartingPositionState(bool state);
+    bool         GetKeepAwakeState();
+    void         SetKeepAwakeState(bool state);
+    void         EnableKeepAwake(bool state);
     void         SaveRecentProfiles();
     void         LoadRecentProfiles();
     void         AddRecentProfile(const std::wstring& path);

@@ -145,6 +145,7 @@ static std::map<UINT, AspectRatioInfo> aspectRatios = {
     {WM_ASPECT_RATIO(5), AspectRatioInfo(0.5f, L"x0.5 (double wide)", "0.5")},
     {WM_ASPECT_RATIO(6), AspectRatioInfo(2.0f, L"x2.0 (double tall)", "2.0")},
     {WM_ASPECT_RATIO(7), AspectRatioInfo(1.0f, L"Custom", CUSTOM_MNEMONIC)},
+    {WM_ASPECT_RATIO(8), AspectRatioInfo(0.0f, L"Stretch", "0")},
 };
 
 static const std::map<UINT, FrameSkipInfo> frameSkips = {{WM_FRAME_SKIP(0), FrameSkipInfo(0, L"100% (VSync)", "1")},
@@ -175,7 +176,10 @@ static const std::map<UINT, OutputScaleInfo> outputScales = {{WM_OUTPUT_SCALE(0)
                                                              {WM_OUTPUT_SCALE(9), OutputScaleInfo(7.0f, L"700%", "700")},
                                                              {WM_OUTPUT_SCALE(10), OutputScaleInfo(8.0f, L"800%", "800")},
                                                              {WM_OUTPUT_SCALE(11), OutputScaleInfo(9.0f, L"900%", "900")},
-                                                             {WM_OUTPUT_SCALE(12), OutputScaleInfo(10.0f, L"1000%", "1000")}};
+                                                             {WM_OUTPUT_SCALE(12), OutputScaleInfo(10.0f, L"1000%", "1000")},
+                                                             {WM_OUTPUT_SCALE(13), OutputScaleInfo(0.75f, L"75%", "75")},
+                                                             {WM_OUTPUT_SCALE(14), OutputScaleInfo(0.5f, L"50%", "50")},
+                                                             {WM_OUTPUT_SCALE(15), OutputScaleInfo(0.25f, L"25%", "25")}};
 
 static const char* defaultPreset     = "newpixie-crt";
 static const char* favoritePresets[] = {"bayer_4x4",
@@ -187,6 +191,7 @@ static const char* favoritePresets[] = {"bayer_4x4",
                                         "fxaa",
                                         "gb-pocket",
                                         "gtu-v050",
+                                        "image-adjustment",
                                         "kawase_glow",
                                         "MegaBezel_STD",
                                         "MMJ_Cel_Shader",
