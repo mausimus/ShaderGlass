@@ -42,10 +42,6 @@ Latest __stable__ release (v1.3.2, 1 Nov 2026):
 
 <br/>
 
-[![Buy me a coffee!](images/ko-fi.png)](https://ko-fi.com/mausimus)
-
-<br/>
-
 ### Get it on Steam!
 
 [![ShaderGlass on Steam](images/steam.png)](https://store.steampowered.com/app/3613770/ShaderGlass/)
